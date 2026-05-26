@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokéVault Cards</title>
+    <meta
+      name="description"
+      content="A sleek storefront for buying and selling premium Pokémon cards."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="cart-overlay hidden" id="cartOverlay"></div>
+
+    <aside class="cart-panel hidden" id="cartPanel" aria-hidden="true">
+      <div class="cart-header">
+        <div>
+          <p class="eyebrow">Your cart</p>
+          <h2>Ready to check out?</h2>
+        </div>
+        <button class="icon-btn" id="closeCartBtn" aria-label="Close cart">×</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div>
+          <span>Total</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+        <button class="btn btn-primary" id="checkoutBtn" disabled>Checkout</button>
+      </div>
+    </aside>
+
+    <div class="modal hidden" id="checkoutModal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Secure checkout</p>
+            <h2>Complete your order</h2>
+          </div>
+          <button class="icon-btn" id="closeModalBtn" aria-label="Close checkout">×</button>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-grid">
+            <label>
+              Name
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" required />
+            </label>
+            <label class="full-width">
+              Shipping address
+              <input type="text" name="address" required />
+            </label>
+            <label>
+              City
+              <input type="text" name="city" required />
+            </label>
+            <label>
+              ZIP code
+              <input type="text" name="zip" required />
+            </label>
+            <label>
+              Payment method
+              <select name="payment" required>
+                <option value="Card">Card</option>
+                <option value="PayPal">PayPal</option>
+                <option value="Wire transfer">Wire transfer</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="checkout-order-summary" id="checkoutOrderSummary"></div>
+          <p id="checkoutMessage" class="checkout-message" aria-live="polite"></p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="cancelCheckoutBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Place order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">PokéVault Cards</div>
+      <nav class="nav-links">
+        <a href="#featured">Featured</a>
+        <a href="#collection">Collection</a>
+        <a href="#sell">Sell</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary" id="cartToggle">Cart (<span id="cartCount">0</span>)</button>
+        <a href="#collection" class="btn btn-primary">Shop cards</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Premium TCG marketplace</p>
+          <h1>Sell, collect, and trade iconic Pokémon cards with confidence.</h1>
+          <p class="hero-copy">
+            Discover rare pulls, graded favorites, and fast shipping from a curated
+            showcase built for collectors of every level.
+          </p>
+          <div class="hero-actions">
+            <a href="#collection" class="btn btn-primary">Browse collection</a>
+            <a href="#featured" class="btn btn-secondary">View featured drops</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>2,400+</strong>
+              <span>cards in stock</span>
+            </div>
+            <div>
+              <strong>24h</strong>
+              <span>average dispatch</span>
+            </div>
+            <div>
+              <strong>4.9/5</strong>
+              <span>collector reviews</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="badge">Top pick</div>
+          <img
+            src="https://images.unsplash.com/photo-1613771404784-3a5686aa7f76?auto=format&fit=crop&w=900&q=80"
+            alt="Assorted Pokémon cards on a table"
+          />
+          <div class="hero-card-copy">
+            <h2>Charizard GX</h2>
+            <p>Mint condition • PSA 10-ready • Limited edition</p>
+            <div class="price-row">
+              <span>$249</span>
+              <button type="button" class="btn btn-primary" data-product-id="charizard">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="featured" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Featured today</p>
+            <h2>Collector favorites and new arrivals</h2>
+          </div>
+          <p>
+            Curated picks for fans chasing the hottest sets, shiny variants, and
+            condition-ready staples.
+          </p>
+        </div>
+        <div class="featured-grid">
+          <article class="feature-card">
+            <span>Rare</span>
+            <h3>Pikachu VMAX</h3>
+            <p>Bold attack, vibrant foil, and a gorgeous display-ready finish.</p>
+            <strong>$179</strong>
+          </article>
+          <article class="feature-card">
+            <span>Hot</span>
+            <h3>Umbreon VSTAR</h3>
+            <p>Dark theme, strong collector demand, and fast-moving inventory.</p>
+            <strong>$164</strong>
+          </article>
+          <article class="feature-card">
+            <span>Best seller</span>
+            <h3>Dragonite EX</h3>
+            <p>Classic powerhouse card with a clean print and premium packaging.</p>
+            <strong>$138</strong>
+          </article>
+        </div>
+      </section>
+
+      <section id="collection" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Shop the collection</p>
+            <h2>Browse your next favorite card</h2>
+          </div>
+          <p>
+            Search, filter, and add your next pickup straight to cart.
+          </p>
+        </div>
+
+        <div class="store-controls">
+          <label>
+            Search cards
+            <input type="search" id="searchInput" placeholder="Try Charizard, Eevee, Dragonite..." />
+          </label>
+          <label>
+            Rarity
+            <select id="rarityFilter">
+              <option value="all">All</option>
+              <option value="Common">Common</option>
+              <option value="Rare">Rare</option>
+              <option value="Ultra Rare">Ultra Rare</option>
+              <option value="Custom">Custom</option>
+            </select>
+          </label>
+          <label>
+            Condition
+            <select id="conditionFilter">
+              <option value="all">All</option>
+              <option value="NM">NM</option>
+              <option value="EX">EX</option>
+              <option value="PSA 10-ready">PSA 10-ready</option>
+              <option value="Collector">Collector</option>
+            </select>
+          </label>
+          <label>
+            Sort by
+            <select id="sortFilter">
+              <option value="default">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-secondary" id="clearFiltersBtn">Clear filters</button>
+        </div>
+
+        <p class="filter-status" id="productCount">Showing 0 cards</p>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state hidden" id="emptyState">
+          No cards match the selected filters. Try broadening your search.
+        </div>
+      </section>
+
+      <section id="sell" class="section seller-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Sell with us</p>
+            <h2>List a card for sale instantly</h2>
+          </div>
+          <p>
+            Submit your card details and we’ll add it to the marketplace for collectors to discover.
+          </p>
+        </div>
+
+        <form id="sellerForm" class="seller-form">
+          <div class="form-grid">
+            <label>
+              Card name
+              <input type="text" name="cardName" required />
+            </label>
+            <label>
+              Set / edition
+              <input type="text" name="set" required />
+            </label>
+            <label>
+              Condition
+              <select name="condition" required>
+                <option value="NM">Near Mint</option>
+                <option value="EX">Excellent</option>
+                <option value="PSA 10-ready">PSA 10-ready</option>
+                <option value="Collector">Collector grade</option>
+              </select>
+            </label>
+            <label>
+              Asking price
+              <input type="number" name="price" min="1" step="0.01" required />
+            </label>
+            <label>
+              Seller email
+              <input type="email" name="sellerEmail" required />
+            </label>
+            <label>
+              Rarity
+              <select name="rarity" required>
+                <option value="Common">Common</option>
+                <option value="Rare">Rare</option>
+                <option value="Ultra Rare">Ultra Rare</option>
+                <option value="Custom">Custom</option>
+              </select>
+            </label>
+            <label class="full-width">
+              Notes
+              <textarea name="notes" rows="4" placeholder="Add a short description for collectors"></textarea>
+            </label>
+          </div>
+          <div class="seller-actions">
+            <button type="submit" class="btn btn-primary">Submit listing</button>
+            <p id="sellerStatus" class="seller-status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section id="about" class="section split-banner">
+        <div>
+          <p class="eyebrow">Why collectors choose us</p>
+          <h2>Your marketplace for authentic, verified Pokémon cards</h2>
+          <p>
+            We verify inventory, offer clear condition language, and provide a fast
+            checkout experience so you can buy with confidence and sell with ease.
+          </p>
+        </div>
+        <div class="bullet-list">
+          <div>
+            <strong>Authenticity checks</strong>
+            <p>Every listing is reviewed for print, centering, and grading readiness.</p>
+          </div>
+          <div>
+            <strong>Secure shipping</strong>
+            <p>Protected packaging with tracked delivery for every order.</p>
+          </div>
+          <div>
+            <strong>Community support</strong>
+            <p>Helpful guides for starters, advanced collectors, and sellers.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="footer">
+      <div>
+        <h2>PokéVault Cards</h2>
+        <p>Curated Pokémon cards for the modern collector.</p>
+      </div>
+      <div>
+        <p>hello@pokevaultcards.com</p>
+        <p>Mon–Sat • 9am–6pm</p>
+      </div>
+    </footer>
+  </body>
+</html>
